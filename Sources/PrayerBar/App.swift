@@ -67,12 +67,16 @@ struct TimesList: View {
 
 struct MainView: View {
     @Bindable var model: AppModel
+    @State private var showQibla = false
+    @State private var showMonth = false
+    @State private var showEvents = false
 
     var body: some View {
         VStack(spacing: 0) {
             SkyHero(model: model, height: 250, top: 30)
             VStack(spacing: 12) {
                 TimesList(model: model)
+                RamadanBanner(model: model)
                 HStack(spacing: 8) {
                     ForEach(model.extras) { item in
                         VStack(spacing: 3) {
@@ -93,6 +97,15 @@ struct MainView: View {
                         .accessibilityLabel("Next day")
                     if model.pickedDay != nil { Button("Today") { model.pickedDay = nil } }
                     Spacer()
+                    Button { showQibla = true } label: { Image(systemName: "location.north.line") }
+                        .popover(isPresented: $showQibla) { QiblaView(model: model) }
+                        .accessibilityLabel("Qibla")
+                    Button { showMonth = true } label: { Image(systemName: "calendar") }
+                        .sheet(isPresented: $showMonth) { TimetableView(model: model) }
+                        .accessibilityLabel("Monthly timetable")
+                    Button { showEvents = true } label: { Image(systemName: "moon.stars") }
+                        .popover(isPresented: $showEvents) { EventsView(model: model) }
+                        .accessibilityLabel("Islamic dates")
                     SettingsLink { Image(systemName: "gearshape") }.accessibilityLabel("Settings")
                 }
                 .buttonStyle(.borderless)
@@ -136,54 +149,5 @@ struct MenuPanel: View {
         }
         .frame(width: 300)
         .onAppear { model.pickedDay = nil }
-    }
-}
-
-struct SettingsView: View {
-    @Bindable var model: AppModel
-    @State private var city = ""
-    @State private var atLogin = SMAppService.mainApp.status == .enabled
-
-    var body: some View {
-        Form {
-            Section("Location") {
-                LabeledContent("Current", value: model.place.name)
-                TextField("Search city", text: $city, prompt: Text("Type, then press Return"))
-                    .onSubmit { model.search(city) }
-                Button("Use my location") { model.detect() }
-                if let status = model.status { Text(status).foregroundStyle(.secondary) }
-            }
-            Section("Calculation") {
-                Picker("Method", selection: $model.method) {
-                    ForEach(CalculationMethod.allCases.filter { $0 != .other }, id: \.self) {
-                        Text(title($0)).tag($0)
-                    }
-                }
-                Picker("Asr", selection: $model.madhab) {
-                    Text("Hanafi").tag(Madhab.hanafi)
-                    Text("Shafi, Maliki, Hanbali").tag(Madhab.shafi)
-                }
-                Stepper("Hijri offset: \(model.hijriOffset) days", value: $model.hijriOffset, in: -2...2)
-            }
-            Section("General") {
-                Toggle("Open at login", isOn: $atLogin)
-                    .onChange(of: atLogin) { _, enabled in
-                        do {
-                            if enabled { try SMAppService.mainApp.register() }
-                            else { try SMAppService.mainApp.unregister() }
-                        } catch {
-                            atLogin = SMAppService.mainApp.status == .enabled
-                        }
-                    }
-            }
-        }
-        .formStyle(.grouped)
-        .frame(width: 420, height: 440)
-    }
-
-    private func title(_ method: CalculationMethod) -> String {
-        method.rawValue
-            .replacingOccurrences(of: "([A-Z])", with: " $1", options: .regularExpression)
-            .capitalized
     }
 }

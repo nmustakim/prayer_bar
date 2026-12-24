@@ -43,24 +43,44 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyKilometer
         if auto { detect() }
+        if Prefs.shared.notify { Alerts.shared.enable() }
 
-        let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in self?.now = Date() }
+        let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in self?.tick() }
         RunLoop.main.add(timer, forMode: .common)
+    }
+
+    @ObservationIgnored private var last = Date()
+
+    private func tick() {
+        let previous = last
+        now = Date()
+        last = now
+        let prefs = Prefs.shared
+        guard prefs.notify, now > previous, now.timeIntervalSince(previous) < 120, let times = prayers(today) else { return }
+        let lead = Double(prefs.reminder) * 60
+        for row in rows(times) where Theme.prayers.contains(row.name) {
+            if prefs.reminder > 0, row.date - lead > previous, row.date - lead <= now {
+                Alerts.shared.fire(row.name, "In \(prefs.reminder) minutes, \(place.name)", sound: false)
+            }
+            if row.date > previous, row.date <= now {
+                Alerts.shared.fire(row.name, "It's time, \(place.name)", sound: true)
+            }
+        }
     }
 
     // MARK: - Dates
 
     var zone: TimeZone { TimeZone(identifier: place.zone) ?? .current }
 
-    private func gregorian(_ zone: TimeZone) -> Calendar {
+    func gregorian(_ zone: TimeZone) -> Calendar {
         var c = Calendar(identifier: .gregorian)
         c.timeZone = zone
         return c
     }
 
     /// Today in the selected place, not on this Mac.
-    private var today: DateComponents { gregorian(zone).dateComponents([.year, .month, .day], from: now) }
-    private var selected: DateComponents { pickedDay ?? today }
+    var today: DateComponents { gregorian(zone).dateComponents([.year, .month, .day], from: now) }
+    var selected: DateComponents { pickedDay ?? today }
 
     var selectedDate: Date {
         get { gregorian(.current).date(from: selected) ?? now }
@@ -71,7 +91,7 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
         }
     }
 
-    private func shift(_ day: DateComponents, by n: Int) -> DateComponents {
+    func shift(_ day: DateComponents, by n: Int) -> DateComponents {
         let c = gregorian(.gmt)
         let date = c.date(byAdding: .day, value: n, to: c.date(from: day)!)!
         return c.dateComponents([.year, .month, .day], from: date)
@@ -79,14 +99,22 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
 
     // MARK: - Prayer times
 
-    private func prayers(_ day: DateComponents) -> PrayerTimes? {
+    func prayers(_ day: DateComponents) -> PrayerTimes? {
         var params = method.params
         params.madhab = madhab
+        let prefs = Prefs.shared
+        if prefs.custom { params.fajrAngle = prefs.fajrAngle; params.ishaAngle = prefs.ishaAngle }
+        params.adjustments.fajr = prefs.adjust["Fajr", default: 0]
+        params.adjustments.sunrise = prefs.adjust["Sunrise", default: 0]
+        params.adjustments.dhuhr = prefs.adjust["Dhuhr", default: 0]
+        params.adjustments.asr = prefs.adjust["Asr", default: 0]
+        params.adjustments.maghrib = prefs.adjust["Maghrib", default: 0]
+        params.adjustments.isha = prefs.adjust["Isha", default: 0]
         return PrayerTimes(coordinates: Coordinates(latitude: place.lat, longitude: place.lon),
                            date: day, calculationParameters: params)
     }
 
-    private func rows(_ t: PrayerTimes) -> [Row] {
+    func rows(_ t: PrayerTimes) -> [Row] {
         [Row(name: "Fajr", date: t.fajr),
          Row(name: "Sunrise", date: t.sunrise),
          Row(name: "Dhuha", date: t.sunrise + 20 * 60),
