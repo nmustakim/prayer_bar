@@ -15,6 +15,7 @@ final class Prefs {
     static let shared = Prefs()
 
     var notify: Bool = load("notify", false) { didSet { store("notify", notify) } }
+    var lang: Lang = load("lang", Lang.en) { didSet { store("lang", lang) } }
     var reminder: Int = load("reminder", 0) { didSet { store("reminder", reminder) } }
     var adhanPath: String = load("adhanPath", "") { didSet { store("adhanPath", adhanPath) } }
     var adjust: [String: Int] = load("adjust", [:]) { didSet { store("adjust", adjust) } }

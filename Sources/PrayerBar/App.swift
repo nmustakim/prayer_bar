@@ -8,19 +8,19 @@ struct PrayerBarApp: App {
     @State private var model = AppModel()
 
     var body: some Scene {
-        Window("PrayerBar", id: "main") { MainView(model: model) }
+        Window("PrayerBar", id: "main") { MainView(model: model).localized() }
             .windowStyle(.hiddenTitleBar)
             .windowResizability(.contentSize)
 
         MenuBarExtra {
-            MenuPanel(model: model)
+            MenuPanel(model: model).localized()
         } label: {
             Image(systemName: "moon.stars.fill")
             Text(model.menuTitle)
         }
         .menuBarExtraStyle(.window)
 
-        Settings { SettingsView(model: model) }
+        Settings { SettingsView(model: model).localized() }
     }
 }
 
@@ -29,25 +29,39 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
 }
 
+struct GlowRow: View {
+    let tint: Color
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: 9)
+            .fill(tint.opacity(0.22))
+            .phaseAnimator([0.0, 1.0]) { shape, phase in
+                shape.overlay(RoundedRectangle(cornerRadius: 9).stroke(tint.opacity(0.2 + 0.5 * phase), lineWidth: 1.5))
+            } animation: { _ in .easeInOut(duration: 1.4) }
+    }
+}
+
 struct TimesList: View {
     let model: AppModel
     var compact = false
+    @State private var appeared = false
 
     var body: some View {
         let current = model.pickedDay == nil ? model.countdown?.current.name : nil
         let tint = Theme.sky(current)[1]
+        let rows = model.timeline.filter { !compact || Theme.prayers.contains($0.name) }
         VStack(spacing: 2) {
-            ForEach(model.timeline.filter { !compact || Theme.prayers.contains($0.name) }) { row in
+            ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
                 let main = Theme.prayers.contains(row.name)
                 let active = row.name == current
                 HStack(spacing: 10) {
                     Image(systemName: Theme.icon[row.name] ?? "clock")
                         .frame(width: 22)
                         .foregroundStyle(active ? tint : .secondary)
-                    Text(row.name).font(main ? .body.weight(.semibold) : .callout)
-                    if let arabic = Theme.arabic[row.name] { Text(arabic).foregroundStyle(.secondary) }
+                    Text(L.t(row.name)).font(main ? .body.weight(.semibold) : .callout)
+                    if L.lang != .ar, let arabic = Theme.arabic[row.name] { Text(arabic).foregroundStyle(.secondary) }
                     if Theme.noPrayer.contains(row.name) {
-                        Text("no prayer").font(.caption2)
+                        Text(L.t("no prayer")).font(.caption2)
                             .padding(.horizontal, 6).padding(.vertical, 1)
                             .background(Color.orange.opacity(0.18), in: Capsule())
                     }
@@ -58,10 +72,14 @@ struct TimesList: View {
                 .foregroundStyle(main || active ? .primary : .secondary)
                 .padding(.horizontal, 10)
                 .padding(.vertical, main ? 6 : 3)
-                .background(active ? tint.opacity(0.22) : .clear, in: RoundedRectangle(cornerRadius: 9))
+                .background { if active { GlowRow(tint: tint) } }
+                .opacity(appeared ? 1 : 0)
+                .offset(y: appeared ? 0 : 14)
+                .animation(.spring(response: 0.5, dampingFraction: 0.8).delay(Double(index) * 0.045), value: appeared)
                 .accessibilityElement(children: .combine)
             }
         }
+        .onAppear { appeared = true }
     }
 }
 
@@ -73,7 +91,7 @@ struct MainView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            SkyHero(model: model, height: 250, top: 30)
+            SkyHero(model: model, height: 310, top: 30)
             VStack(spacing: 12) {
                 TimesList(model: model)
                 RamadanBanner(model: model)
@@ -91,22 +109,30 @@ struct MainView: View {
                 }
                 HStack {
                     Button { step(-1) } label: { Image(systemName: "chevron.left") }
-                        .accessibilityLabel("Previous day")
+                        .accessibilityLabel(L.t("Previous day"))
                     DatePicker("Date", selection: $model.selectedDate, displayedComponents: .date).labelsHidden()
                     Button { step(1) } label: { Image(systemName: "chevron.right") }
-                        .accessibilityLabel("Next day")
-                    if model.pickedDay != nil { Button("Today") { model.pickedDay = nil } }
+                        .accessibilityLabel(L.t("Next day"))
+                    if model.pickedDay != nil { Button(L.t("Today")) { model.pickedDay = nil } }
                     Spacer()
                     Button { showQibla = true } label: { Image(systemName: "location.north.line") }
                         .popover(isPresented: $showQibla) { QiblaView(model: model) }
-                        .accessibilityLabel("Qibla")
+                        .accessibilityLabel(L.t("Qibla"))
                     Button { showMonth = true } label: { Image(systemName: "calendar") }
                         .sheet(isPresented: $showMonth) { TimetableView(model: model) }
-                        .accessibilityLabel("Monthly timetable")
+                        .accessibilityLabel(L.t("Monthly timetable"))
                     Button { showEvents = true } label: { Image(systemName: "moon.stars") }
                         .popover(isPresented: $showEvents) { EventsView(model: model) }
-                        .accessibilityLabel("Islamic dates")
-                    SettingsLink { Image(systemName: "gearshape") }.accessibilityLabel("Settings")
+                        .accessibilityLabel(L.t("Islamic dates"))
+                    Menu {
+                        ForEach(Lang.allCases) { lang in
+                            Button(lang.native) { Prefs.shared.lang = lang }
+                        }
+                    } label: { Image(systemName: "globe") }
+                        .menuStyle(.borderlessButton)
+                        .fixedSize()
+                        .accessibilityLabel(L.t("Language"))
+                    SettingsLink { Image(systemName: "gearshape") }.accessibilityLabel(L.t("Settings"))
                 }
                 .buttonStyle(.borderless)
                 if let status = model.status {
@@ -115,7 +141,7 @@ struct MainView: View {
             }
             .padding(14)
         }
-        .frame(width: 380)
+        .frame(width: 420)
         .ignoresSafeArea(edges: .top)
     }
 
@@ -131,23 +157,23 @@ struct MenuPanel: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            SkyHero(model: model, height: 215, top: 12)
+            SkyHero(model: model, height: 310, top: 14)
             VStack(spacing: 8) {
                 TimesList(model: model, compact: true)
                 Divider()
                 HStack {
-                    Button("Open PrayerBar") {
+                    Button(L.t("Open PrayerBar")) {
                         openWindow(id: "main")
                         NSApp.activate()
                     }
                     Spacer()
-                    Button("Quit") { NSApp.terminate(nil) }
+                    Button(L.t("Quit")) { NSApp.terminate(nil) }
                 }
                 .buttonStyle(.borderless)
             }
             .padding(10)
         }
-        .frame(width: 300)
+        .frame(width: 320)
         .onAppear { model.pickedDay = nil }
     }
 }

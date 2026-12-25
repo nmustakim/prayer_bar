@@ -44,12 +44,12 @@ struct EventsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Upcoming").font(.headline)
+            Text(L.t("Upcoming")).font(.headline)
             ForEach(model.upcomingEvents) { event in
                 HStack {
                     VStack(alignment: .leading) {
-                        Text(event.name)
-                        Text(event.date.formatted(.dateTime.weekday(.wide).day().month(.wide).year()))
+                        Text(L.t(event.name))
+                        Text(event.date.formatted(Date.FormatStyle(locale: L.lang.locale).weekday(.wide).day().month(.wide).year()))
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -64,7 +64,7 @@ struct EventsView: View {
     private func days(to date: Date) -> String {
         let calendar = Calendar(identifier: .gregorian)
         let n = calendar.dateComponents([.day], from: calendar.startOfDay(for: model.now), to: date).day ?? 0
-        return n <= 0 ? "Today" : "in \(n) days"
+        return n <= 0 ? L.t("Today") : L.t("in %d days", n)
     }
 }
 
@@ -80,9 +80,9 @@ struct RamadanBanner: View {
                 : model.now < t.maghrib ? ("Iftar in", t.maghrib) : ("Suhur ends in", next.fajr - 60)
             HStack {
                 Image(systemName: "moon.stars.fill")
-                Text("Ramadan day \(hijri.day ?? 0)")
+                Text(L.t("Ramadan day %d", hijri.day ?? 0))
                 Spacer()
-                Text("\(target.0) \(model.remaining(until: target.1))").monospacedDigit()
+                Text("\(L.t(target.0)) \(model.remaining(until: target.1))").monospacedDigit()
             }
             .font(.callout.weight(.medium))
             .padding(10)

@@ -19,13 +19,13 @@ struct SettingsView: View {
         @Bindable var prefs = Prefs.shared
         TabView {
             Form {
-                Section("Location") {
-                    LabeledContent("Current", value: model.place.name)
-                    TextField("Search city", text: $city, prompt: Text("Type, then press Return"))
+                Section(L.t("Location")) {
+                    LabeledContent(L.t("Current"), value: model.place.name)
+                    TextField(L.t("Search city"), text: $city, prompt: Text(L.t("Type, then press Return")))
                         .onSubmit { model.search(city) }
                     HStack {
-                        Button("Use my location") { model.detect() }
-                        Button("Save this place") {
+                        Button(L.t("Use my location")) { model.detect() }
+                        Button(L.t("Save this place")) {
                             if !prefs.saved.contains(where: { $0.name == model.place.name }) {
                                 prefs.saved.append(model.place)
                             }
@@ -34,7 +34,7 @@ struct SettingsView: View {
                     if let status = model.status { Text(status).foregroundStyle(.secondary) }
                 }
                 if !prefs.saved.isEmpty {
-                    Section("Saved places") {
+                    Section(L.t("Saved places")) {
                         ForEach(prefs.saved, id: \.name) { place in
                             HStack {
                                 Button(place.name) { model.use(place) }.buttonStyle(.link)
@@ -43,13 +43,16 @@ struct SettingsView: View {
                                     Image(systemName: "trash")
                                 }
                                 .buttonStyle(.borderless)
-                                .accessibilityLabel("Remove \(place.name)")
+                                .accessibilityLabel(L.t("Remove %@", place.name))
                             }
                         }
                     }
                 }
-                Section("General") {
-                    Toggle("Open at login", isOn: $atLogin)
+                Section(L.t("General")) {
+                    Picker(L.t("Language"), selection: $prefs.lang) {
+                        ForEach(Lang.allCases) { Text($0.native).tag($0) }
+                    }
+                    Toggle(L.t("Open at login"), isOn: $atLogin)
                         .onChange(of: atLogin) { _, enabled in
                             do {
                                 if enabled { try SMAppService.mainApp.register() }
@@ -61,66 +64,66 @@ struct SettingsView: View {
                 }
             }
             .formStyle(.grouped)
-            .tabItem { Label("General", systemImage: "gearshape") }
+            .tabItem { Label(L.t("General"), systemImage: "gearshape") }
 
             Form {
-                Section("Method") {
-                    Picker("Method", selection: $model.method) {
+                Section(L.t("Method")) {
+                    Picker(L.t("Method"), selection: $model.method) {
                         ForEach(CalculationMethod.allCases.filter { $0 != .other }, id: \.self) {
                             Text(title($0)).tag($0)
                         }
                     }
-                    Picker("Asr", selection: $model.madhab) {
-                        Text("Hanafi").tag(Madhab.hanafi)
-                        Text("Shafi, Maliki, Hanbali").tag(Madhab.shafi)
+                    Picker(L.t("Asr"), selection: $model.madhab) {
+                        Text(L.t("Hanafi")).tag(Madhab.hanafi)
+                        Text(L.t("Shafi, Maliki, Hanbali")).tag(Madhab.shafi)
                     }
-                    Toggle("Custom angles", isOn: $prefs.custom)
+                    Toggle(L.t("Custom angles"), isOn: $prefs.custom)
                     if prefs.custom {
-                        Stepper("Fajr angle: \(prefs.fajrAngle, specifier: "%.1f")°",
+                        Stepper(L.t("Fajr angle: %.1f°", prefs.fajrAngle),
                                 value: $prefs.fajrAngle, in: 10...25, step: 0.5)
-                        Stepper("Isha angle: \(prefs.ishaAngle, specifier: "%.1f")°",
+                        Stepper(L.t("Isha angle: %.1f°", prefs.ishaAngle),
                                 value: $prefs.ishaAngle, in: 10...25, step: 0.5)
                     }
                 }
-                Section("Adjust minutes") {
+                Section(L.t("Adjust minutes")) {
                     ForEach(["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"], id: \.self) { name in
-                        Stepper("\(name): \(prefs.adjust[name, default: 0]) min",
+                        Stepper(L.t("%@: %d min", L.t(name), prefs.adjust[name, default: 0]),
                                 value: Binding(get: { prefs.adjust[name, default: 0] },
                                                set: { prefs.adjust[name] = $0 }),
                                 in: -30...30)
                     }
                 }
-                Section("Hijri date") {
-                    Stepper("Offset: \(model.hijriOffset) days", value: $model.hijriOffset, in: -2...2)
+                Section(L.t("Hijri date")) {
+                    Stepper(L.t("Offset: %d days", model.hijriOffset), value: $model.hijriOffset, in: -2...2)
                 }
             }
             .formStyle(.grouped)
-            .tabItem { Label("Prayer", systemImage: "clock") }
+            .tabItem { Label(L.t("Prayer"), systemImage: "clock") }
 
             Form {
-                Section("Notifications") {
-                    Toggle("Notify at prayer time", isOn: $prefs.notify)
+                Section(L.t("Notifications")) {
+                    Toggle(L.t("Notify at prayer time"), isOn: $prefs.notify)
                         .onChange(of: prefs.notify) { _, on in if on { Alerts.shared.enable() } }
-                    Picker("Remind me before", selection: $prefs.reminder) {
-                        Text("Off").tag(0)
-                        ForEach([5, 10, 15, 30], id: \.self) { Text("\($0) minutes").tag($0) }
+                    Picker(L.t("Remind me before"), selection: $prefs.reminder) {
+                        Text(L.t("Off")).tag(0)
+                        ForEach([5, 10, 15, 30], id: \.self) { Text(L.t("%d minutes", $0)).tag($0) }
                     }
                 }
-                Section("Adhan audio") {
-                    LabeledContent("File", value: prefs.adhanPath.isEmpty
-                                   ? "System sound" : URL(fileURLWithPath: prefs.adhanPath).lastPathComponent)
+                Section(L.t("Adhan audio")) {
+                    LabeledContent(L.t("File"), value: prefs.adhanPath.isEmpty
+                                   ? L.t("System sound") : URL(fileURLWithPath: prefs.adhanPath).lastPathComponent)
                     HStack {
-                        Button("Choose audio…") { chooseAudio() }
-                        Button("Play") { Alerts.shared.play() }
-                        Button("Stop") { Alerts.shared.stop() }
-                        if !prefs.adhanPath.isEmpty { Button("Reset") { prefs.adhanPath = "" } }
+                        Button(L.t("Choose audio…")) { chooseAudio() }
+                        Button(L.t("Play")) { Alerts.shared.play() }
+                        Button(L.t("Stop")) { Alerts.shared.stop() }
+                        if !prefs.adhanPath.isEmpty { Button(L.t("Reset")) { prefs.adhanPath = "" } }
                     }
                 }
-                Text("Alerts fire while PrayerBar is running, so turn on Open at login in General.")
+                Text(L.t("Alerts fire while PrayerBar is running, so turn on Open at login in General."))
                     .font(.caption).foregroundStyle(.secondary)
             }
             .formStyle(.grouped)
-            .tabItem { Label("Alerts", systemImage: "bell") }
+            .tabItem { Label(L.t("Alerts"), systemImage: "bell") }
         }
         .frame(width: 480, height: 520)
     }

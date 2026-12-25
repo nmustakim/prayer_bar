@@ -27,22 +27,22 @@ struct TimetableView: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Text(model.selectedDate.formatted(.dateTime.month(.wide).year()))
+            Text(model.selectedDate.formatted(Date.FormatStyle(locale: L.lang.locale).month(.wide).year()))
                 .font(.system(.title2, design: .serif))
             Text(model.place.name).foregroundStyle(.secondary)
             Table(rows) {
-                TableColumn("Day") { Text("\($0.day)").monospacedDigit() }.width(40)
-                TableColumn("Fajr") { Text($0.cells[0]).monospacedDigit() }
-                TableColumn("Sunrise") { Text($0.cells[1]).monospacedDigit() }
-                TableColumn("Dhuhr") { Text($0.cells[2]).monospacedDigit() }
-                TableColumn("Asr") { Text($0.cells[3]).monospacedDigit() }
-                TableColumn("Maghrib") { Text($0.cells[4]).monospacedDigit() }
-                TableColumn("Isha") { Text($0.cells[5]).monospacedDigit() }
+                TableColumn(L.t("Day")) { Text(L.digits("\($0.day)")).monospacedDigit() }.width(40)
+                TableColumn(L.t("Fajr")) { Text($0.cells[0]).monospacedDigit() }
+                TableColumn(L.t("Sunrise")) { Text($0.cells[1]).monospacedDigit() }
+                TableColumn(L.t("Dhuhr")) { Text($0.cells[2]).monospacedDigit() }
+                TableColumn(L.t("Asr")) { Text($0.cells[3]).monospacedDigit() }
+                TableColumn(L.t("Maghrib")) { Text($0.cells[4]).monospacedDigit() }
+                TableColumn(L.t("Isha")) { Text($0.cells[5]).monospacedDigit() }
             }
             HStack {
-                Button("Export CSV…") { export() }
+                Button(L.t("Export CSV…")) { export() }
                 Spacer()
-                Button("Done") { dismiss() }.keyboardShortcut(.defaultAction)
+                Button(L.t("Done")) { dismiss() }.keyboardShortcut(.defaultAction)
             }
         }
         .padding(16)

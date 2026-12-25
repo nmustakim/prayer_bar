@@ -60,10 +60,10 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
         let lead = Double(prefs.reminder) * 60
         for row in rows(times) where Theme.prayers.contains(row.name) {
             if prefs.reminder > 0, row.date - lead > previous, row.date - lead <= now {
-                Alerts.shared.fire(row.name, "In \(prefs.reminder) minutes, \(place.name)", sound: false)
+                Alerts.shared.fire(L.t(row.name), L.t("In %d minutes, %@", prefs.reminder, place.name), sound: false)
             }
             if row.date > previous, row.date <= now {
-                Alerts.shared.fire(row.name, "It's time, \(place.name)", sound: true)
+                Alerts.shared.fire(L.t(row.name), L.t("It's time, %@", place.name), sound: true)
             }
         }
     }
@@ -147,18 +147,19 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
 
     func remaining(until date: Date) -> String {
         let s = max(0, Int(date.timeIntervalSince(now)))
-        return String(format: "%02d:%02d:%02d", s / 3600, s / 60 % 60, s % 60)
+        return L.digits(String(format: "%02d:%02d:%02d", s / 3600, s / 60 % 60, s % 60))
     }
 
     var menuTitle: String {
         guard let next = countdown?.next else { return "PrayerBar" }
         let m = max(0, Int(next.date.timeIntervalSince(now)) / 60)
-        return String(format: "%@ in %d:%02d", next.name, m / 60, m % 60)
+        return L.t("%@ in %@", L.t(next.name), String(format: "%d:%02d", m / 60, m % 60))
     }
 
     func time(_ date: Date) -> String {
         let f = DateFormatter()
         f.timeZone = zone
+        f.locale = L.lang.locale
         f.timeStyle = .short
         return f.string(from: date)
     }
@@ -171,7 +172,7 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
         if pickedDay == nil, let maghrib = prayers(today)?.maghrib, now >= maghrib { date += 86_400 }
         date += Double(hijriOffset) * 86_400
         let f = DateFormatter()
-        f.locale = Locale(identifier: "en_US")
+        f.locale = L.lang.locale
         f.calendar = Calendar(identifier: .islamicUmmAlQura)
         f.timeZone = zone
         f.dateStyle = .long
@@ -182,7 +183,7 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
 
     func detect() {
         auto = true
-        status = "Finding your location…"
+        status = L.t("Finding your location…")
         if manager.authorizationStatus == .notDetermined {
             manager.requestWhenInUseAuthorization()
         } else {
@@ -195,7 +196,7 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
         switch manager.authorizationStatus {
         case .notDetermined: break
         case .denied, .restricted:
-            status = "Location is off. Allow it in System Settings, or search for a city."
+            status = L.t("Location is off. Allow it in System Settings, or search for a city.")
         default: manager.requestLocation()
         }
     }
@@ -210,14 +211,14 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        status = "Couldn't detect your location. Search for a city instead."
+        status = L.t("Couldn't detect your location. Search for a city instead.")
     }
 
     func search(_ query: String) {
         Task { @MainActor in
             guard let mark = try? await geocoder.geocodeAddressString(query).first,
                   let location = mark.location else {
-                status = "City not found. Check the spelling and your connection."
+                status = L.t("City not found. Check the spelling and your connection.")
                 return
             }
             auto = false
