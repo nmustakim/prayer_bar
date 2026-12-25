@@ -96,8 +96,15 @@ struct MainView: View {
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        VStack(spacing: 0) {
-            SkyHero(model: model, height: 310, top: 30)
+        HStack(alignment: .top, spacing: 0) {
+            // Left: the sky and the weather.
+            VStack(spacing: 0) {
+                SkyHero(model: model, height: 340, top: 30)
+                WeatherCard(model: model)
+                    .padding(14)
+            }
+            .frame(width: 380)
+            // Right: prayer times and tools.
             VStack(spacing: 12) {
                 TimesList(model: model)
                 RamadanBanner(model: model)
@@ -160,8 +167,9 @@ struct MainView: View {
                 }
             }
             .padding(14)
+            .padding(.top, 24)
+            .frame(width: 420)
         }
-        .frame(width: 420)
         .background(scheme == .dark ? Color(hex: 0x0B1630) : Color.clear)
         .ignoresSafeArea(edges: .top)
     }

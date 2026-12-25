@@ -1,63 +1,312 @@
 // !$*UTF8*$!
 {
-archiveVersion = 1;
-classes = {};
-objectVersion = 56;
-objects = {
-BB4200000000000000000001 = {isa = PBXBuildFile; fileRef = BB4600000000000000000001; };
-BB4600000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tasbih.swift; sourceTree = "<group>"; };
-BB4200000000000000000002 = {isa = PBXBuildFile; fileRef = BB4600000000000000000002; };
-BB4600000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tracker.swift; sourceTree = "<group>"; };
-BB4200000000000000000003 = {isa = PBXBuildFile; fileRef = BB4600000000000000000003; };
-BB4600000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HijriCalendar.swift; sourceTree = "<group>"; };
-BB4200000000000000000004 = {isa = PBXBuildFile; fileRef = BB4600000000000000000004; };
-BB4600000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Quran.swift; sourceTree = "<group>"; };
-BB4200000000000000000005 = {isa = PBXBuildFile; fileRef = BB4600000000000000000005; };
-BB4600000000000000000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ramadan.swift; sourceTree = "<group>"; };
-BB4200000000000000000006 = {isa = PBXBuildFile; fileRef = BB4600000000000000000006; };
-BB4600000000000000000006 = {isa = PBXFileReference; lastKnownFileType = text.json; path = Resources/quran.json; sourceTree = "<group>"; };
-AA424C31306E000000000000 = {isa = PBXBuildFile; fileRef = AA464C31306E000000000000; };
-AA464C31306E000000000000 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
-AA4250726566730000000000 = {isa = PBXBuildFile; fileRef = AA4650726566730000000000; };
-AA42416C6572747300000000 = {isa = PBXBuildFile; fileRef = AA46416C6572747300000000; };
-AA4253657474696E67730000 = {isa = PBXBuildFile; fileRef = AA4653657474696E67730000; };
-AA425169626C610000000000 = {isa = PBXBuildFile; fileRef = AA465169626C610000000000; };
-AA4254696D657461626C6500 = {isa = PBXBuildFile; fileRef = AA4654696D657461626C6500; };
-AA4249736C616D6963000000 = {isa = PBXBuildFile; fileRef = AA4649736C616D6963000000; };
-AA4650726566730000000000 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Prefs.swift; sourceTree = "<group>"; };
-AA46416C6572747300000000 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Alerts.swift; sourceTree = "<group>"; };
-AA4653657474696E67730000 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
-AA465169626C610000000000 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Qibla.swift; sourceTree = "<group>"; };
-AA4654696D657461626C6500 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Timetable.swift; sourceTree = "<group>"; };
-AA4649736C616D6963000000 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Islamic.swift; sourceTree = "<group>"; };
-AA424170704D6F64656C0000 = {isa = PBXBuildFile; fileRef = AA464170704D6F64656C0000; };
-AA464170704D6F64656C0000 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
-AA4241707000000000000000 = {isa = PBXBuildFile; fileRef = AA4641707000000000000000; };
-AA4641707000000000000000 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
-AA42536B7900000000000000 = {isa = PBXBuildFile; fileRef = AA46536B7900000000000000; };
-AA46536B7900000000000000 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sky.swift; sourceTree = "<group>"; };
-AA69636F6E00000000000000 = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
-AA706C697374000000000000 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-AA70726F6475637400000000 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PrayerBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
-AA4269636F6E000000000000 = {isa = PBXBuildFile; fileRef = AA69636F6E00000000000000; };
-AA42416468616E0000000000 = {isa = PBXBuildFile; productRef = AA6465700000000000000000; };
-AA6D61696E00000000000000 = {isa = PBXGroup; children = (AA6773726300000000000000, AA6772657300000000000000, AA6770726F64000000000000);  sourceTree = "<group>"; };
-AA6773726300000000000000 = {isa = PBXGroup; children = (AA464170704D6F64656C0000, AA4641707000000000000000, AA46536B7900000000000000, AA4650726566730000000000, AA46416C6572747300000000, AA4653657474696E67730000, AA465169626C610000000000, AA4654696D657461626C6500, AA4649736C616D6963000000, AA464C31306E000000000000, BB4600000000000000000001, BB4600000000000000000002, BB4600000000000000000003, BB4600000000000000000004, BB4600000000000000000005, BB4600000000000000000006); name = Sources; path = Sources/PrayerBar; sourceTree = "<group>"; };
-AA6772657300000000000000 = {isa = PBXGroup; children = (AA69636F6E00000000000000, AA706C697374000000000000); path = Resources; sourceTree = "<group>"; };
-AA6770726F64000000000000 = {isa = PBXGroup; children = (AA70726F6475637400000000); name = Products; sourceTree = "<group>"; };
-AA7073726300000000000000 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AA424170704D6F64656C0000, AA4241707000000000000000, AA42536B7900000000000000, AA4250726566730000000000, AA42416C6572747300000000, AA4253657474696E67730000, AA425169626C610000000000, AA4254696D657461626C6500, AA4249736C616D6963000000, AA424C31306E000000000000, BB4200000000000000000001, BB4200000000000000000002, BB4200000000000000000003, BB4200000000000000000004, BB4200000000000000000005); runOnlyForDeploymentPostprocessing = 0; };
-AA7066770000000000000000 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (AA42416468616E0000000000); runOnlyForDeploymentPostprocessing = 0; };
-AA7072657300000000000000 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (AA4269636F6E000000000000, BB4200000000000000000006); runOnlyForDeploymentPostprocessing = 0; };
-AA706B670000000000000000 = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/batoulapps/adhan-swift"; requirement = {kind = upToNextMajorVersion; minimumVersion = 1.4.0; }; };
-AA6465700000000000000000 = {isa = XCSwiftPackageProductDependency; package = AA706B670000000000000000; productName = Adhan; };
-AA7461726765740000000000 = {isa = PBXNativeTarget; buildConfigurationList = AA636C540000000000000000; buildPhases = (AA7073726300000000000000, AA7066770000000000000000, AA7072657300000000000000); buildRules = (); dependencies = (); name = PrayerBar; packageProductDependencies = (AA6465700000000000000000); productName = PrayerBar; productReference = AA70726F6475637400000000; productType = "com.apple.product-type.application"; };
-AA70726F6A65637400000000 = {isa = PBXProject; buildConfigurationList = AA636C500000000000000000; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en, Base); mainGroup = AA6D61696E00000000000000; packageReferences = (AA706B670000000000000000); productRefGroup = AA6770726F64000000000000; projectDirPath = ""; projectRoot = ""; targets = (AA7461726765740000000000); };
-AA7044000000000000000000 = {isa = XCBuildConfiguration; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 14.0; SWIFT_VERSION = 5.0; ONLY_ACTIVE_ARCH = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; }; name = Debug; };
-AA7052000000000000000000 = {isa = XCBuildConfiguration; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 14.0; SWIFT_VERSION = 5.0; SWIFT_COMPILATION_MODE = wholemodule; }; name = Release; };
-AA7444000000000000000000 = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = dev.mnm.prayerbar; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Resources/Info.plist; CODE_SIGN_STYLE = Manual; CODE_SIGN_IDENTITY = "-"; ENABLE_HARDENED_RUNTIME = NO; ENABLE_APP_SANDBOX = NO; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks"); }; name = Debug; };
-AA7452000000000000000000 = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = dev.mnm.prayerbar; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Resources/Info.plist; CODE_SIGN_STYLE = Manual; CODE_SIGN_IDENTITY = "-"; ENABLE_HARDENED_RUNTIME = NO; ENABLE_APP_SANDBOX = NO; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks"); }; name = Release; };
-AA636C500000000000000000 = {isa = XCConfigurationList; buildConfigurations = (AA7044000000000000000000, AA7052000000000000000000); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-AA636C540000000000000000 = {isa = XCConfigurationList; buildConfigurations = (AA7444000000000000000000, AA7452000000000000000000); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-};
-rootObject = AA70726F6A65637400000000;
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2A52FDA130DE356500DE8F0B /* Weather.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A52FDA030DE356500DE8F0B /* Weather.swift */; };
+		AA42416468616E0000000000 /* Adhan in Frameworks */ = {isa = PBXBuildFile; productRef = AA6465700000000000000000 /* Adhan */; };
+		AA42416C6572747300000000 /* Alerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA46416C6572747300000000 /* Alerts.swift */; };
+		AA4241707000000000000000 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA4641707000000000000000 /* App.swift */; };
+		AA424170704D6F64656C0000 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA464170704D6F64656C0000 /* AppModel.swift */; };
+		AA4249736C616D6963000000 /* Islamic.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA4649736C616D6963000000 /* Islamic.swift */; };
+		AA424C31306E000000000000 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA464C31306E000000000000 /* L10n.swift */; };
+		AA4250726566730000000000 /* Prefs.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA4650726566730000000000 /* Prefs.swift */; };
+		AA425169626C610000000000 /* Qibla.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA465169626C610000000000 /* Qibla.swift */; };
+		AA4253657474696E67730000 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA4653657474696E67730000 /* Settings.swift */; };
+		AA42536B7900000000000000 /* Sky.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA46536B7900000000000000 /* Sky.swift */; };
+		AA4254696D657461626C6500 /* Timetable.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA4654696D657461626C6500 /* Timetable.swift */; };
+		AA4269636F6E000000000000 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = AA69636F6E00000000000000 /* AppIcon.icns */; };
+		BB4200000000000000000001 /* Tasbih.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4600000000000000000001 /* Tasbih.swift */; };
+		BB4200000000000000000002 /* Tracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4600000000000000000002 /* Tracker.swift */; };
+		BB4200000000000000000003 /* HijriCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4600000000000000000003 /* HijriCalendar.swift */; };
+		BB4200000000000000000004 /* Quran.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4600000000000000000004 /* Quran.swift */; };
+		BB4200000000000000000005 /* Ramadan.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4600000000000000000005 /* Ramadan.swift */; };
+		BB4200000000000000000006 /* Resources/quran.json in Resources */ = {isa = PBXBuildFile; fileRef = BB4600000000000000000006 /* Resources/quran.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		2A52FDA030DE356500DE8F0B /* Weather.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Weather.swift; sourceTree = "<group>"; };
+		AA46416C6572747300000000 /* Alerts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Alerts.swift; sourceTree = "<group>"; };
+		AA4641707000000000000000 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		AA464170704D6F64656C0000 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		AA4649736C616D6963000000 /* Islamic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Islamic.swift; sourceTree = "<group>"; };
+		AA464C31306E000000000000 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		AA4650726566730000000000 /* Prefs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Prefs.swift; sourceTree = "<group>"; };
+		AA465169626C610000000000 /* Qibla.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Qibla.swift; sourceTree = "<group>"; };
+		AA4653657474696E67730000 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		AA46536B7900000000000000 /* Sky.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sky.swift; sourceTree = "<group>"; };
+		AA4654696D657461626C6500 /* Timetable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Timetable.swift; sourceTree = "<group>"; };
+		AA69636F6E00000000000000 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
+		AA706C697374000000000000 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AA70726F6475637400000000 /* PrayerBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PrayerBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB4600000000000000000001 /* Tasbih.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tasbih.swift; sourceTree = "<group>"; };
+		BB4600000000000000000002 /* Tracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tracker.swift; sourceTree = "<group>"; };
+		BB4600000000000000000003 /* HijriCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HijriCalendar.swift; sourceTree = "<group>"; };
+		BB4600000000000000000004 /* Quran.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Quran.swift; sourceTree = "<group>"; };
+		BB4600000000000000000005 /* Ramadan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ramadan.swift; sourceTree = "<group>"; };
+		BB4600000000000000000006 /* Resources/quran.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Resources/quran.json; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA7066770000000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA42416468616E0000000000 /* Adhan in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA6770726F64000000000000 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA70726F6475637400000000 /* PrayerBar.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AA6772657300000000000000 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AA69636F6E00000000000000 /* AppIcon.icns */,
+				AA706C697374000000000000 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AA6773726300000000000000 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				2A52FDA030DE356500DE8F0B /* Weather.swift */,
+				AA464170704D6F64656C0000 /* AppModel.swift */,
+				AA4641707000000000000000 /* App.swift */,
+				AA46536B7900000000000000 /* Sky.swift */,
+				AA4650726566730000000000 /* Prefs.swift */,
+				AA46416C6572747300000000 /* Alerts.swift */,
+				AA4653657474696E67730000 /* Settings.swift */,
+				AA465169626C610000000000 /* Qibla.swift */,
+				AA4654696D657461626C6500 /* Timetable.swift */,
+				AA4649736C616D6963000000 /* Islamic.swift */,
+				AA464C31306E000000000000 /* L10n.swift */,
+				BB4600000000000000000001 /* Tasbih.swift */,
+				BB4600000000000000000002 /* Tracker.swift */,
+				BB4600000000000000000003 /* HijriCalendar.swift */,
+				BB4600000000000000000004 /* Quran.swift */,
+				BB4600000000000000000005 /* Ramadan.swift */,
+				BB4600000000000000000006 /* Resources/quran.json */,
+			);
+			name = Sources;
+			path = Sources/PrayerBar;
+			sourceTree = "<group>";
+		};
+		AA6D61696E00000000000000 = {
+			isa = PBXGroup;
+			children = (
+				AA6773726300000000000000 /* Sources */,
+				AA6772657300000000000000 /* Resources */,
+				AA6770726F64000000000000 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA7461726765740000000000 /* PrayerBar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA636C540000000000000000 /* Build configuration list for PBXNativeTarget "PrayerBar" */;
+			buildPhases = (
+				AA7073726300000000000000 /* Sources */,
+				AA7066770000000000000000 /* Frameworks */,
+				AA7072657300000000000000 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PrayerBar;
+			packageProductDependencies = (
+				AA6465700000000000000000 /* Adhan */,
+			);
+			productName = PrayerBar;
+			productReference = AA70726F6475637400000000 /* PrayerBar.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA70726F6A65637400000000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+			};
+			buildConfigurationList = AA636C500000000000000000 /* Build configuration list for PBXProject "PrayerBar" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AA6D61696E00000000000000;
+			packageReferences = (
+				AA706B670000000000000000 /* XCRemoteSwiftPackageReference "adhan-swift" */,
+			);
+			productRefGroup = AA6770726F64000000000000 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA7461726765740000000000 /* PrayerBar */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA7072657300000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA4269636F6E000000000000 /* AppIcon.icns in Resources */,
+				BB4200000000000000000006 /* Resources/quran.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA7073726300000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA424170704D6F64656C0000 /* AppModel.swift in Sources */,
+				AA4241707000000000000000 /* App.swift in Sources */,
+				AA42536B7900000000000000 /* Sky.swift in Sources */,
+				AA4250726566730000000000 /* Prefs.swift in Sources */,
+				AA42416C6572747300000000 /* Alerts.swift in Sources */,
+				AA4253657474696E67730000 /* Settings.swift in Sources */,
+				AA425169626C610000000000 /* Qibla.swift in Sources */,
+				AA4254696D657461626C6500 /* Timetable.swift in Sources */,
+				2A52FDA130DE356500DE8F0B /* Weather.swift in Sources */,
+				AA4249736C616D6963000000 /* Islamic.swift in Sources */,
+				AA424C31306E000000000000 /* L10n.swift in Sources */,
+				BB4200000000000000000001 /* Tasbih.swift in Sources */,
+				BB4200000000000000000002 /* Tracker.swift in Sources */,
+				BB4200000000000000000003 /* HijriCalendar.swift in Sources */,
+				BB4200000000000000000004 /* Quran.swift in Sources */,
+				BB4200000000000000000005 /* Ramadan.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AA7044000000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AA7052000000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AA7444000000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.mnm.prayerbar;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		AA7452000000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.mnm.prayerbar;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA636C500000000000000000 /* Build configuration list for PBXProject "PrayerBar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA7044000000000000000000 /* Debug */,
+				AA7052000000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA636C540000000000000000 /* Build configuration list for PBXNativeTarget "PrayerBar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA7444000000000000000000 /* Debug */,
+				AA7452000000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AA706B670000000000000000 /* XCRemoteSwiftPackageReference "adhan-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/batoulapps/adhan-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.4.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AA6465700000000000000000 /* Adhan */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA706B670000000000000000 /* XCRemoteSwiftPackageReference "adhan-swift" */;
+			productName = Adhan;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = AA70726F6A65637400000000 /* Project object */;
 }
