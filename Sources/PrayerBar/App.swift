@@ -58,7 +58,7 @@ struct TimesList: View {
                     Image(systemName: Theme.icon[row.name] ?? "clock")
                         .frame(width: 22)
                         .foregroundStyle(active ? tint : .secondary)
-                    Text(L.t(row.name)).font(main ? .body.weight(.semibold) : .callout)
+                    Text(L.t(row.name == "Sunset" ? "Before sunset" : row.name)).font(main ? .body.weight(.semibold) : .callout)
                     if L.lang != .ar, let arabic = Theme.arabic[row.name] { Text(arabic).foregroundStyle(.secondary) }
                     if Theme.noPrayer.contains(row.name) {
                         Text(L.t("no prayer")).font(.caption2)

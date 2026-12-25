@@ -127,7 +127,8 @@ enum L {
         "Finding your location…": ["আপনার অবস্থান খোঁজা হচ্ছে…", "جارٍ تحديد موقعك…"],
         "Location is off. Allow it in System Settings, or search for a city.": ["লোকেশন বন্ধ। সিস্টেম সেটিংসে অনুমতি দিন বা শহর খুঁজুন।", "الموقع متوقف. اسمح به من إعدادات النظام أو ابحث عن مدينة."],
         "Couldn't detect your location. Search for a city instead.": ["অবস্থান পাওয়া যায়নি। বরং শহর খুঁজুন।", "تعذر تحديد موقعك. ابحث عن مدينة بدلاً من ذلك."],
-        "City not found. Check the spelling and your connection.": ["শহর পাওয়া যায়নি। বানান ও ইন্টারনেট দেখুন।", "لم يتم العثور على المدينة. تحقق من الإملاء والاتصال."]
+        "City not found. Check the spelling and your connection.": ["শহর পাওয়া যায়নি। বানান ও ইন্টারনেট দেখুন।", "لم يتم العثور على المدينة. تحقق من الإملاء والاتصال."],
+        "Before sunset": ["সূর্যাস্তের আগে", "قبيل الغروب"],
     ]
 }
 
