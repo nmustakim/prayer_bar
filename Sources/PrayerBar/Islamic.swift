@@ -62,7 +62,7 @@ struct EventsView: View {
     }
 
     private func days(to date: Date) -> String {
-        let calendar = Calendar(identifier: .gregorian)
+        let calendar = model.gregorian(model.zone)
         let n = calendar.dateComponents([.day], from: calendar.startOfDay(for: model.now), to: date).day ?? 0
         return n <= 0 ? L.t("Today") : L.t("in %d days", n)
     }

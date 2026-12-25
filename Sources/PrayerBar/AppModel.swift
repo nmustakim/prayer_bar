@@ -55,16 +55,13 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
         let previous = last
         now = Date()
         last = now
+        Alerts.shared.sync(self)
+        // Banners are scheduled with macOS; only custom adhan audio needs the app running.
         let prefs = Prefs.shared
-        guard prefs.notify, now > previous, now.timeIntervalSince(previous) < 120, let times = prayers(today) else { return }
-        let lead = Double(prefs.reminder) * 60
-        for row in rows(times) where Theme.prayers.contains(row.name) {
-            if prefs.reminder > 0, row.date - lead > previous, row.date - lead <= now {
-                Alerts.shared.fire(L.t(row.name), L.t("In %d minutes, %@", prefs.reminder, place.name), sound: false)
-            }
-            if row.date > previous, row.date <= now {
-                Alerts.shared.fire(L.t(row.name), L.t("It's time, %@", place.name), sound: true)
-            }
+        guard prefs.notify, !prefs.adhanPath.isEmpty, now > previous,
+              now.timeIntervalSince(previous) < 120, let times = prayers(today) else { return }
+        if rows(times).contains(where: { Theme.prayers.contains($0.name) && $0.date > previous && $0.date <= now }) {
+            Alerts.shared.play()
         }
     }
 
@@ -117,11 +114,11 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
     func rows(_ t: PrayerTimes) -> [Row] {
         [Row(name: "Fajr", date: t.fajr),
          Row(name: "Sunrise", date: t.sunrise),
-         Row(name: "Dhuha", date: t.sunrise + 20 * 60),
-         Row(name: "Overhead Sun", date: t.dhuhr - 9 * 60),
+         Row(name: "Dhuha", date: t.sunrise + Double(Prefs.shared.dhuha * 60)),
+         Row(name: "Overhead Sun", date: t.dhuhr - Double(Prefs.shared.overhead * 60)),
          Row(name: "Dhuhr", date: t.dhuhr),
          Row(name: "Asr", date: t.asr),
-         Row(name: "Sunset", date: t.maghrib - 15 * 60),
+         Row(name: "Sunset", date: t.maghrib - Double(Prefs.shared.sunset * 60)),
          Row(name: "Maghrib", date: t.maghrib),
          Row(name: "Isha", date: t.isha)]
     }
@@ -152,6 +149,8 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
 
     var menuTitle: String {
         guard let next = countdown?.next else { return "PrayerBar" }
+        if Prefs.shared.barStyle == 2 { return "" }
+        if Prefs.shared.barStyle == 1 { return "\(L.t(next.name)) \(time(next.date))" }
         let m = max(0, Int(next.date.timeIntervalSince(now)) / 60)
         return L.t("%@ in %@", L.t(next.name), String(format: "%d:%02d", m / 60, m % 60))
     }

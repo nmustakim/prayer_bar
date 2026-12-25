@@ -80,7 +80,49 @@ enum L {
         "File": ["ফাইল", "الملف"], "System sound": ["সিস্টেম সাউন্ড", "صوت النظام"],
         "Choose audio…": ["অডিও বাছুন…", "اختر ملفاً…"], "Play": ["চালান", "تشغيل"], "Stop": ["থামান", "أوقف"],
         "Reset": ["রিসেট", "إعادة"],
-        "Alerts fire while PrayerBar is running, so turn on Open at login in General.": ["PrayerBar চালু থাকলেই সতর্কতা আসে, তাই সাধারণ-এ লগইনে চালু করুন।", "تعمل التنبيهات أثناء تشغيل PrayerBar، فعّل الفتح عند تسجيل الدخول من عام."],
+        "Banners are scheduled at least 6 days ahead. Custom audio plays only while PrayerBar is running.": ["অন্তত ৬ দিনের নোটিফিকেশন আগে থেকে সাজানো থাকে। নিজস্ব অডিও কেবল PrayerBar চালু থাকলে বাজে।", "تُجدول التنبيهات ٦ أيام على الأقل مقدماً. الصوت المخصص يعمل فقط أثناء تشغيل PrayerBar."],
+        "Hijri calendar": ["হিজরি ক্যালেন্ডার", "التقويم الهجري"], "Tasbih": ["তাসবিহ", "المسبحة"],
+        "Prayer windows (minutes)": ["নামাজের সময়সীমা (মিনিট)", "أوقات النهي والضحى (دقائق)"],
+        "Calculated (Umm al-Qura). Confirm dates with your local moon sighting.": ["হিসাবকৃত (উম্মুল কুরা)। স্থানীয় চাঁদ দেখার সাথে মিলিয়ে নিন।", "تواريخ محسوبة (أم القرى). تحقق من رؤية الهلال محلياً."],
+        "In Ramadan, click a day to log a fast.": ["রমজানে রোজা লিখতে দিনে ক্লিক করুন।", "في رمضان، انقر على اليوم لتسجيل الصيام."],
+        "Count": ["গণনা", "عدّ"], "Undo": ["ফিরিয়ে নিন", "تراجع"], "Target: %d": ["লক্ষ্য: %d", "الهدف: %d"],
+        "Appearance": ["চেহারা", "المظهر"],
+        "Theme": ["থিম", "السمة"],
+        "System": ["সিস্টেম", "النظام"],
+        "Light": ["লাইট", "فاتح"],
+        "Dark": ["ডার্ক", "داكن"],
+        "Accent": ["রং", "اللون"],
+        "Blue": ["নীল", "أزرق"],
+        "Gold": ["সোনালি", "ذهبي"],
+        "Green": ["সবুজ", "أخضر"],
+        "Menu bar": ["মেনু বার", "شريط القوائم"],
+        "Countdown": ["কাউন্টডাউন", "العد التنازلي"],
+        "Prayer time": ["নামাজের সময়", "وقت الصلاة"],
+        "Icon only": ["শুধু আইকন", "الأيقونة فقط"],
+        "Quran": ["কুরআন", "القرآن"],
+        "Kaaba": ["কাবা", "الكعبة"],
+        "Bearing is from true north, not magnetic. A Mac has no live compass.": ["দিক প্রকৃত উত্তর থেকে, চৌম্বক উত্তর নয়। Mac-এ লাইভ কম্পাস নেই।", "الاتجاه من الشمال الحقيقي لا المغناطيسي. لا توجد بوصلة حية في Mac."],
+        "Morning": ["সকাল", "الصباح"],
+        "Evening": ["সন্ধ্যা", "المساء"],
+        "Your own dhikr": ["নিজের যিকির", "ذكرك الخاص"],
+        "Add": ["যোগ করুন", "إضافة"],
+        "Delete": ["মুছুন", "حذف"],
+        "Search surah": ["সূরা খুঁজুন", "ابحث عن سورة"],
+        "Text size": ["লেখার আকার", "حجم الخط"],
+        "Last read: %@": ["শেষ পড়া: %@", "آخر قراءة: %@"],
+        "Bookmarks": ["বুকমার্ক", "العلامات"],
+        "Ramadan": ["রমজান", "رمضان"],
+        "Fasted today": ["আজ রোজা রেখেছি", "صمت اليوم"],
+        "Fasts logged: %d": ["রোজা: %d", "أيام الصيام: %d"],
+        "Ayahs today: %d / %d": ["আজ আয়াত: %d / %d", "آيات اليوم: %d / %d"],
+        "Daily goal: %d ayahs": ["দৈনিক লক্ষ্য: %d আয়াত", "الهدف اليومي: %d آية"],
+        "Dhikr today: %d": ["আজকের যিকির: %d", "أذكار اليوم: %d"],
+        "Import Adhkar…": ["আযকার ইমপোর্ট…", "استيراد الأذكار…"],
+        "Import translation…": ["অনুবাদ ইমপোর্ট…", "استيراد الترجمة…"],
+        "Prayer tracker": ["নামাজ ট্র্যাকার", "متابعة الصلاة"], "Prayed": ["পড়েছি", "صليت"], "Missed": ["পড়া হয়নি", "فاتتني"],
+        "Excused": ["মাজুর", "معذور"], "Clear": ["মুছুন", "مسح"], "Show Excused": ["মাজুর অপশন দেখান", "إظهار خيار المعذور"],
+        "Show streak": ["ধারাবাহিকতা দেখান", "إظهار التتابع"], "Streak: %d days": ["ধারাবাহিক: %d দিন", "التتابع: %d أيام"],
+        "Last %d days: %d%%": ["গত %d দিন: %d%%", "آخر %d يوماً: %d%%"],
         "In %d minutes, %@": ["%d মিনিট পরে, %@", "بعد %d دقيقة، %@"], "It's time, %@": ["সময় হয়েছে, %@", "حان الوقت، %@"],
         "Finding your location…": ["আপনার অবস্থান খোঁজা হচ্ছে…", "جارٍ تحديد موقعك…"],
         "Location is off. Allow it in System Settings, or search for a city.": ["লোকেশন বন্ধ। সিস্টেম সেটিংসে অনুমতি দিন বা শহর খুঁজুন।", "الموقع متوقف. اسمح به من إعدادات النظام أو ابحث عن مدينة."],
@@ -92,6 +134,10 @@ enum L {
 struct Localized: ViewModifier {
     func body(content: Content) -> some View {
         content
+            .tint(Color(hex: UInt(Prefs.shared.accent)))
+            .onChange(of: Prefs.shared.appearance, initial: true) { _, mode in
+                NSApp.appearance = mode == 0 ? nil : NSAppearance(named: mode == 1 ? .aqua : .darkAqua)
+            }
             .environment(\.locale, L.lang.locale)
             .environment(\.layoutDirection, L.lang.rtl ? .rightToLeft : .leftToRight)
             .animation(.easeInOut(duration: 0.25), value: L.lang)

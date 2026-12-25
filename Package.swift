@@ -10,7 +10,8 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "PrayerBar",
-            dependencies: [.product(name: "Adhan", package: "adhan-swift")]
+            dependencies: [.product(name: "Adhan", package: "adhan-swift")],
+            resources: [.copy("Resources/quran.json")]
         )
     ]
 )

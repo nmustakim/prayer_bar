@@ -48,6 +48,17 @@ struct SettingsView: View {
                         }
                     }
                 }
+                Section(L.t("Appearance")) {
+                    Picker(L.t("Theme"), selection: $prefs.appearance) {
+                        Text(L.t("System")).tag(0); Text(L.t("Light")).tag(1); Text(L.t("Dark")).tag(2)
+                    }
+                    Picker(L.t("Accent"), selection: $prefs.accent) {
+                        Text(L.t("Blue")).tag(0x3A89C9); Text(L.t("Gold")).tag(0xC9A227); Text(L.t("Green")).tag(0x2E8B6D)
+                    }
+                    Picker(L.t("Menu bar"), selection: $prefs.barStyle) {
+                        Text(L.t("Countdown")).tag(0); Text(L.t("Prayer time")).tag(1); Text(L.t("Icon only")).tag(2)
+                    }
+                }
                 Section(L.t("General")) {
                     Picker(L.t("Language"), selection: $prefs.lang) {
                         ForEach(Lang.allCases) { Text($0.native).tag($0) }
@@ -93,6 +104,11 @@ struct SettingsView: View {
                                 in: -30...30)
                     }
                 }
+                Section(L.t("Prayer windows (minutes)")) {
+                    Stepper("\(L.t("Dhuha")): \(L.digits(String(prefs.dhuha)))", value: $prefs.dhuha, in: 10...45)
+                    Stepper("\(L.t("Overhead Sun")): \(L.digits(String(prefs.overhead)))", value: $prefs.overhead, in: 1...30)
+                    Stepper("\(L.t("Sunset")): \(L.digits(String(prefs.sunset)))", value: $prefs.sunset, in: 1...30)
+                }
                 Section(L.t("Hijri date")) {
                     Stepper(L.t("Offset: %d days", model.hijriOffset), value: $model.hijriOffset, in: -2...2)
                 }
@@ -119,7 +135,7 @@ struct SettingsView: View {
                         if !prefs.adhanPath.isEmpty { Button(L.t("Reset")) { prefs.adhanPath = "" } }
                     }
                 }
-                Text(L.t("Alerts fire while PrayerBar is running, so turn on Open at login in General."))
+                Text(L.t("Banners are scheduled at least 6 days ahead. Custom audio plays only while PrayerBar is running."))
                     .font(.caption).foregroundStyle(.secondary)
             }
             .formStyle(.grouped)
