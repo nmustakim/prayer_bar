@@ -13,7 +13,8 @@ enum Theme {
     static let icon = [
         "Fajr": "sun.horizon", "Sunrise": "sunrise", "Dhuha": "sun.min", "Overhead Sun": "sun.max",
         "Dhuhr": "sun.max.fill", "Asr": "sun.haze.fill", "Sunset": "sunset", "Maghrib": "sunset.fill",
-        "Isha": "moon.stars.fill", "Tahajjud": "sparkles", "Suhur": "fork.knife", "Iftar": "cup.and.saucer.fill"
+        "Isha": "moon.stars.fill", "Tahajjud": "sparkles", "Suhur": "fork.knife", "Iftar": "cup.and.saucer.fill",
+        "Exact sunset": "sunset",
     ]
 
     static func sky(_ period: String?) -> [Color] {

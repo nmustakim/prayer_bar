@@ -129,6 +129,7 @@ enum L {
         "Couldn't detect your location. Search for a city instead.": ["অবস্থান পাওয়া যায়নি। বরং শহর খুঁজুন।", "تعذر تحديد موقعك. ابحث عن مدينة بدلاً من ذلك."],
         "City not found. Check the spelling and your connection.": ["শহর পাওয়া যায়নি। বানান ও ইন্টারনেট দেখুন।", "لم يتم العثور على المدينة. تحقق من الإملاء والاتصال."],
         "Before sunset": ["সূর্যাস্তের আগে", "قبيل الغروب"],
+        "Exact sunset": ["সূর্যাস্ত", "الغروب"],
     ]
 }
 

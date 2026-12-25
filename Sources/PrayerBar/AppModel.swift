@@ -123,7 +123,18 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
          Row(name: "Isha", date: t.isha)]
     }
 
-    var timeline: [Row] { prayers(selected).map(rows) ?? [] }
+    var timeline: [Row] {
+        guard let t = prayers(selected) else { return [] }
+        var list = rows(t)
+        // Display only, so the countdown and no-prayer periods stay unchanged.
+        let sun = PrayerTimes(coordinates: Coordinates(latitude: place.lat, longitude: place.lon),
+                              date: selected,
+                              calculationParameters: CalculationMethod.muslimWorldLeague.params)
+        if let sun, let i = list.firstIndex(where: { $0.name == "Maghrib" }) {
+            list.insert(Row(name: "Exact sunset", date: sun.maghrib), at: i)
+        }
+        return list
+    }
 
     var extras: [Row] {
         guard let t = prayers(selected) else { return [] }
@@ -160,7 +171,7 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
         f.timeZone = zone
         f.locale = L.lang.locale
         f.timeStyle = .short
-        return f.string(from: date)
+        return L.digits(f.string(from: date))
     }
 
     /// Umm al-Qura date; rolls over at Maghrib, with a manual offset for local moon sighting.
@@ -174,8 +185,9 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
         f.locale = L.lang.locale
         f.calendar = Calendar(identifier: .islamicUmmAlQura)
         f.timeZone = zone
-        f.dateStyle = .long
-        return f.string(from: date)
+        // A fixed format leaves out the era label.
+        f.dateFormat = "d MMMM, y"
+        return L.digits(f.string(from: date))
     }
 
     // MARK: - Location
